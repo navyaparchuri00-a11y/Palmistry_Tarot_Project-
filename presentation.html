@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg-primary: #0a0e17;
-      --bg-card: rgba(26, 32, 53, 0.85);
-      --border-card: rgba(147, 112, 219, 0.35);
+      --bg-card: rgba(22, 27, 46, 0.92);
+      --border-card: rgba(168, 85, 247, 0.35);
       --accent-gold: #f59e0b;
       --accent-gold-light: #fbbf24;
       --accent-purple: #a855f7;
@@ -28,8 +28,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-primary);
       background-image: 
-        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.12) 0%, transparent 40%);
+        radial-gradient(circle at 10% 15%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070a10 0%, #0d121f 100%);
       color: var(--text-main);
       overflow: hidden;
       height: 100vh;
@@ -38,90 +39,99 @@
       flex-direction: column;
     }
 
-    /* Top Header Bar */
+    /* Top Navigation Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 28px;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(10px);
+      padding: 10px 24px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-card);
-      z-index: 10;
+      z-index: 20;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
       color: var(--accent-gold-light);
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-gold);
     }
 
     .brand-badge {
       font-size: 0.75rem;
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 9999px;
       background: rgba(168, 85, 247, 0.25);
       color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.4);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      font-weight: 600;
     }
 
     .nav-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .nav-btn {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text-main);
       padding: 6px 14px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.85rem;
+      font-weight: 600;
       transition: all 0.2s;
     }
 
     .nav-btn:hover {
       background: var(--accent-purple);
       border-color: var(--accent-purple);
+      transform: translateY(-1px);
     }
 
     .slide-counter {
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent-gold);
       min-width: 65px;
       text-align: center;
     }
 
-    /* Main Slides Container */
+    /* Main Slide Container */
     main {
       flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px;
+      padding: 16px 24px;
       position: relative;
     }
 
     .slide {
       display: none;
       width: 100%;
-      max-width: 1150px;
-      height: 86vh;
+      max-width: 1180px;
+      height: 87vh;
       background: var(--bg-card);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border-card);
       border-radius: 16px;
-      padding: 36px 44px;
-      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6);
+      padding: 28px 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
       overflow-y: auto;
-      animation: fadeIn 0.3s ease-out forwards;
+      animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .slide.active {
@@ -129,91 +139,108 @@
       flex-direction: column;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Slide Typography */
     .slide-header {
-      border-bottom: 2px solid rgba(245, 158, 11, 0.3);
-      padding-bottom: 14px;
-      margin-bottom: 22px;
+      border-bottom: 2px solid rgba(245, 158, 11, 0.35);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
     }
 
     .slide-tag {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       color: var(--accent-cyan);
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-weight: 800;
+      margin-bottom: 3px;
     }
 
     .slide-title {
-      font-size: 1.95rem;
+      font-size: 1.85rem;
       color: var(--accent-gold-light);
       font-weight: 800;
+      line-height: 1.25;
     }
 
     .slide-subtitle {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .slide-body {
       flex: 1;
-      font-size: 1.02rem;
-      line-height: 1.6;
+      font-size: 0.96rem;
+      line-height: 1.55;
     }
 
-    /* Grid Layouts & Cards */
+    /* Visual Media & Grid Styles */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      margin-top: 10px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-top: 10px;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-top: 10px;
     }
 
     .feature-card {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(168, 85, 247, 0.25);
       border-radius: 10px;
       padding: 16px 18px;
-      transition: border-color 0.2s;
-    }
-
-    .feature-card:hover {
-      border-color: var(--accent-gold);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     }
 
     .feature-card h4 {
       color: var(--accent-gold-light);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .feature-card p, .feature-card li {
-      font-size: 0.92rem;
-      color: #cbd5e1;
+    .media-card {
+      background: rgba(10, 15, 26, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-card img, .media-card svg {
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .media-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 600;
     }
 
     ul.styled-list {
@@ -223,9 +250,9 @@
 
     ul.styled-list li {
       position: relative;
-      padding-left: 22px;
-      margin-bottom: 10px;
-      font-size: 0.98rem;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
     }
 
     ul.styled-list li::before {
@@ -233,25 +260,25 @@
       position: absolute;
       left: 0;
       color: var(--accent-gold);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
     /* Tables */
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.92rem;
+      margin-top: 10px;
+      font-size: 0.9rem;
     }
 
     table.data-table th, table.data-table td {
       border: 1px solid rgba(147, 112, 219, 0.25);
-      padding: 9px 14px;
+      padding: 8px 12px;
       text-align: left;
     }
 
     table.data-table th {
-      background: rgba(168, 85, 247, 0.2);
+      background: rgba(168, 85, 247, 0.22);
       color: var(--accent-gold-light);
       font-weight: 700;
     }
@@ -261,45 +288,46 @@
     }
 
     .badge-pass {
-      background: rgba(52, 211, 153, 0.2);
+      background: rgba(52, 211, 153, 0.22);
       color: var(--accent-green);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      border: 1px solid rgba(52, 211, 153, 0.45);
       padding: 2px 8px;
       border-radius: 4px;
       font-weight: 700;
       font-size: 0.8rem;
     }
 
-    /* Code / Formula Boxes */
+    /* Formula Box */
     .formula-box {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       border-left: 4px solid var(--accent-gold);
-      padding: 12px 18px;
+      padding: 10px 14px;
       border-radius: 4px 8px 8px 4px;
       font-family: "Courier New", Courier, monospace;
       color: var(--accent-cyan);
-      margin: 12px 0;
-      font-size: 1.02rem;
+      margin: 10px 0;
+      font-size: 0.96rem;
     }
 
-    /* Speaker Notes Panel */
+    /* Speaker Notes */
     .speaker-notes-toggle {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: var(--text-muted);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 6px;
       font-size: 0.75rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .speaker-notes {
       display: none;
-      margin-top: 14px;
-      background: rgba(0, 0, 0, 0.5);
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.6);
       border-left: 3px solid var(--accent-purple);
-      padding: 10px 14px;
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      font-size: 0.82rem;
       color: #94a3b8;
       border-radius: 0 6px 6px 0;
     }
@@ -308,11 +336,11 @@
       display: block;
     }
 
-    /* Footer Progress Bar */
+    /* Progress Bar */
     .progress-bar-container {
       width: 100%;
       height: 4px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .progress-bar {
@@ -325,10 +353,11 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Top Bar -->
   <header>
     <div class="brand">
-      <span>🔮 Mystic Insights</span>
+      <img src="presentation_assets/logo.png" alt="Logo">
+      <span>Mystic Insights</span>
       <span class="brand-badge">Infosys Springboard 7.0 • Batch 3</span>
     </div>
     <div class="nav-controls">
@@ -340,36 +369,30 @@
     </div>
   </header>
 
-  <!-- Slides -->
+  <!-- Slide Deck -->
   <main>
 
-    <!-- Slide 1: Title -->
+    <!-- Slide 1: Title & Hero -->
     <section class="slide active" data-slide="1">
       <div class="slide-header">
         <div class="slide-tag">Infosys Springboard Virtual Internship 7.0 • Capstone Defense</div>
-        <h1 class="slide-title">AI-Powered Palmistry, Tarot & Vedic Astrology Intelligence Platform</h1>
-        <div class="slide-subtitle">Mystic Insights — Engineering Multi-Modal Spiritual Intelligence with Computer Vision & Astrophysics</div>
+        <h1 class="slide-title">AI-Powered Palmistry, Tarot &amp; Vedic Astrology Intelligence Platform</h1>
+        <div class="slide-subtitle">Mystic Insights — Engineering Multi-Modal Spiritual Intelligence with Computer Vision &amp; Astrophysics</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2" style="margin-top: 25px;">
-          <div class="feature-card">
-            <h4>📋 Internship & Project Details</h4>
-            <ul class="styled-list" style="margin-top: 10px;">
-              <li><strong>Program</strong>: Infosys Springboard Virtual Internship 7.0</li>
-              <li><strong>Cohort</strong>: Batch 3 (Start: 20 July 2026 | Duration: 8 Weeks)</li>
-              <li><strong>Project Type</strong>: Individual Project</li>
-              <li><strong>Candidate</strong>: <strong>Navya Parchuri</strong> (Lead Architect & Developer)</li>
-              <li><strong>Domain</strong>: Full-Stack AI, Computer Vision, Astrophysics & Cloud DevOps</li>
-            </ul>
+        <div class="grid-2" style="align-items: center; margin-top: 10px;">
+          <div class="media-card" style="padding: 16px; border-color: rgba(245, 158, 11, 0.4);">
+            <img src="presentation_assets/logo.png" alt="Mystic Insights Emblem" style="max-height: 250px; width: auto; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.35));">
+            <div class="media-caption">Mystic Insights Celestial Medallion (App Logo)</div>
           </div>
           <div class="feature-card">
-            <h4>⚡ Technology Highlights</h4>
+            <h4>📋 Internship &amp; Candidate Profile</h4>
             <ul class="styled-list" style="margin-top: 10px;">
-              <li><strong>Computer Vision</strong>: Google MediaPipe (21 3D landmarks) + Bézier Morphometry</li>
-              <li><strong>Astrophysics</strong>: Swiss Ephemeris (<code>pyswisseph</code>) Sidereal Engine</li>
-              <li><strong>Backend</strong>: FastAPI, SQLAlchemy 2.0, WebSockets, APScheduler</li>
-              <li><strong>Frontend</strong>: React 19, Vite 8, Tailwind CSS, HTML5 Canvas</li>
-              <li><strong>DevOps & Security</strong>: Docker Multi-Stage, AWS EC2, Azure Apps, Gmail SMTP</li>
+              <li><strong>Program</strong>: Infosys Springboard Virtual Internship 7.0</li>
+              <li><strong>Cohort</strong>: <strong>Batch 3</strong> (Start Date: 20 July 2026 | 8 Weeks)</li>
+              <li><strong>Project Type</strong>: <strong>Individual Project</strong></li>
+              <li><strong>Candidate</strong>: <strong>Navya Parchuri</strong> (Lead Architect &amp; Developer)</li>
+              <li><strong>Core Engines</strong>: MediaPipe Vision AI, Swiss Ephemeris (<code>pyswisseph</code>), 78-Card Rider-Waite, Grounded RAG, React 19, FastAPI, Docker</li>
             </ul>
           </div>
         </div>
@@ -382,13 +405,13 @@
     <!-- Slide 2: Problem Statement -->
     <section class="slide" data-slide="2">
       <div class="slide-header">
-        <div class="slide-tag">Motivation & Market Need</div>
-        <h1 class="slide-title">Problem Statement & Industry Gaps</h1>
+        <div class="slide-tag">Motivation &amp; Market Need</div>
+        <h1 class="slide-title">Problem Statement &amp; Industry Gaps</h1>
         <div class="slide-subtitle">Addressing Subjectivity, Hallucinations, and Approximation in Spiritual Guidance Systems</div>
       </div>
       <div class="slide-body">
         <div class="grid-2">
-          <div class="feature-card" style="border-color: rgba(239, 68, 68, 0.4);">
+          <div class="feature-card" style="border-color: rgba(239, 68, 68, 0.45);">
             <h4 style="color: #f87171;">⚠️ Existing Limitations in Spiritual Apps</h4>
             <ul class="styled-list">
               <li><strong>Subjective Human Error</strong>: Manual palm readings vary widely and lack repeatable geometric metrics.</li>
@@ -398,7 +421,7 @@
               <li><strong>Lack of Practitioner Tools</strong>: No dedicated tools for reader queues, consultation rescheduling, or client progress.</li>
             </ul>
           </div>
-          <div class="feature-card" style="border-color: rgba(52, 211, 153, 0.4);">
+          <div class="feature-card" style="border-color: rgba(52, 211, 153, 0.45);">
             <h4 style="color: #34d399;">💡 The Mystic Insights Solution</h4>
             <ul class="styled-list">
               <li><strong>Biometric 3D Hand Mesh</strong>: Automated extraction of 21 3D landmarks and quadratic Bézier curve analysis.</li>
@@ -419,24 +442,24 @@
     <section class="slide" data-slide="3">
       <div class="slide-header">
         <div class="slide-tag">Engineering Roadmap</div>
-        <h1 class="slide-title">Project Objectives & 4-Milestone Architecture</h1>
+        <h1 class="slide-title">Project Objectives &amp; 4-Milestone Architecture</h1>
         <div class="slide-subtitle">Structured Execution Across the 8-Week Internship Lifecycle</div>
       </div>
       <div class="slide-body">
         <div class="grid-4">
           <div class="feature-card">
-            <h4>M1: Identity & Security</h4>
-            <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 6px;">Weeks 1 – 2</p>
+            <h4>M1: Identity &amp; Security</h4>
+            <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 6px;">Weeks 1 – 2</p>
             <ul class="styled-list">
-              <li>FastAPI Auth & JWT</li>
+              <li>FastAPI Auth &amp; JWT</li>
               <li>Gmail SMTP OTP (TLS 587)</li>
               <li>Google OAuth 2.0 SSO</li>
-              <li>4-Tier RBAC & PostgreSQL</li>
+              <li>4-Tier RBAC &amp; PostgreSQL</li>
             </ul>
           </div>
           <div class="feature-card">
-            <h4>M2: Perception & Math</h4>
-            <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 6px;">Weeks 3 – 4</p>
+            <h4>M2: Perception &amp; Math</h4>
+            <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 6px;">Weeks 3 – 4</p>
             <ul class="styled-list">
               <li>MediaPipe 3D Hand Mesh</li>
               <li>Bézier Line Morphometry</li>
@@ -445,8 +468,8 @@
             </ul>
           </div>
           <div class="feature-card">
-            <h4>M3: Synthesis & Scoring</h4>
-            <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 6px;">Weeks 5 – 6</p>
+            <h4>M3: Synthesis &amp; Scoring</h4>
+            <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 6px;">Weeks 5 – 6</p>
             <ul class="styled-list">
               <li>TF-IDF Grounded RAG</li>
               <li>5-Factor Scoring Formula</li>
@@ -455,13 +478,13 @@
             </ul>
           </div>
           <div class="feature-card">
-            <h4>M4: Portals & DevOps</h4>
-            <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 6px;">Weeks 7 – 8</p>
+            <h4>M4: Portals &amp; DevOps</h4>
+            <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 6px;">Weeks 7 – 8</p>
             <ul class="styled-list">
               <li>4 Practitioner Portals</li>
               <li>AI Reschedule Assistant</li>
               <li>ReportLab PDF Blueprints</li>
-              <li>Docker, AWS & Azure</li>
+              <li>Docker, AWS &amp; Azure</li>
             </ul>
           </div>
         </div>
@@ -471,7 +494,7 @@
       </div>
     </section>
 
-    <!-- Slide 4: Architecture -->
+    <!-- Slide 4: System Architecture (With Image) -->
     <section class="slide" data-slide="4">
       <div class="slide-header">
         <div class="slide-tag">System Design</div>
@@ -479,55 +502,38 @@
         <div class="slide-subtitle">High-Performance Integration of Microservices and Cloud Deployments</div>
       </div>
       <div class="slide-body">
-        <div class="grid-3">
-          <div class="feature-card">
-            <h4>🌐 Frontend SPA Tier</h4>
-            <ul class="styled-list">
-              <li><strong>Framework</strong>: React 19 + Vite 8</li>
-              <li><strong>UI Engine</strong>: Tailwind CSS, Lucide icons</li>
-              <li><strong>Interactive Canvas</strong>: Dynamic celestial starfield with cursor reactivity</li>
-              <li><strong>Web Audio</strong>: 4-frequency polyphonic ambient synthesizer (108Hz, 216Hz, 432Hz, 648Hz)</li>
-              <li><strong>State Control</strong>: 1-click practitioner suite switcher</li>
-            </ul>
+        <div class="grid-2" style="align-items: center;">
+          <div class="media-card" style="padding: 10px;">
+            <img src="presentation_assets/system_architecture.svg" alt="System Architecture Diagram" style="max-height: 380px;">
+            <div class="media-caption">Figure 1: Full-Stack Decoupled Architecture Diagram</div>
           </div>
           <div class="feature-card">
-            <h4>⚡ Backend & AI Engines</h4>
+            <h4>🏛️ Key Architectural Features</h4>
             <ul class="styled-list">
-              <li><strong>Framework</strong>: FastAPI (Python 3.9+) with async thread pools</li>
-              <li><strong>Vision AI</strong>: Google MediaPipe + OpenCV</li>
-              <li><strong>Astrophysics</strong>: Swiss Ephemeris (<code>pyswisseph</code>)</li>
-              <li><strong>Grounding</strong>: In-memory TF-IDF knowledge corpus</li>
-              <li><strong>Real-Time</strong>: WebSocket connection managers</li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <h4>💾 Persistence & DevOps</h4>
-            <ul class="styled-list">
-              <li><strong>Database</strong>: PostgreSQL 15 (Docker / Azure) & SQLite local dual-mode</li>
-              <li><strong>Enterprise Mail</strong>: Google SMTP (TLS port 587)</li>
-              <li><strong>PDF Engine</strong>: ReportLab Celestial Blueprints</li>
-              <li><strong>Containers</strong>: Multi-stage Docker (<98MB UI, <420MB API)</li>
-              <li><strong>Cloud</strong>: AWS EC2 (Certbot SSL) & Azure Container Apps</li>
+              <li><strong>Frontend SPA (Tier 1)</strong>: React 19 + Vite 8 + Tailwind CSS with dynamic canvas starfields and 4-frequency audio synthesis (108Hz–648Hz).</li>
+              <li><strong>Gateway Tier</strong>: Nginx 1.25 Alpine reverse proxy handling rate-limiting and OWASP headers.</li>
+              <li><strong>FastAPI Core (Tier 2)</strong>: Async thread-pool execution for MediaPipe vision, Swiss Ephemeris calculations, and RAG retrieval.</li>
+              <li><strong>Persistence &amp; Enterprise</strong>: PostgreSQL 15, Google SMTP TLS 587 dispatch, and Docker multi-stage containerization.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="speaker-notes">
-        <strong>Speaker Script:</strong> "The architecture utilizes a decoupled full-stack design. The frontend is built on React 19 and Vite 8 with custom canvas particle systems and ambient audio oscillators. The backend runs on FastAPI, housing our specialized perception and astrophysics engines. Data persistence is managed by PostgreSQL 15, while multi-stage Docker builds ensure lightweight, secure deployment."
+        <strong>Speaker Script:</strong> "As shown in Figure 1, the architecture utilizes a decoupled full-stack design. The frontend is built on React 19 and Vite 8 with custom canvas particle systems and ambient audio oscillators. The backend runs on FastAPI, housing our specialized perception and astrophysics engines. Data persistence is managed by PostgreSQL 15, while multi-stage Docker builds ensure lightweight, secure deployment."
       </div>
     </section>
 
-    <!-- Slide 5: Milestone 1 -->
+    <!-- Slide 5: Milestone 1 - Security & RBAC -->
     <section class="slide" data-slide="5">
       <div class="slide-header">
         <div class="slide-tag">Milestone 1</div>
-        <h1 class="slide-title">Identity, Security & 4-Tier RBAC</h1>
-        <div class="slide-subtitle">Enterprise Onboarding, JWT Tokens, Gmail SMTP OTP & Google OAuth2 SSO</div>
+        <h1 class="slide-title">Identity, Security &amp; 4-Tier RBAC</h1>
+        <div class="slide-subtitle">Enterprise Onboarding, JWT Tokens, Gmail SMTP OTP &amp; Google OAuth2 SSO</div>
       </div>
       <div class="slide-body">
         <div class="grid-2">
           <div class="feature-card">
-            <h4>🔒 Authentication & Authorization Stack</h4>
+            <h4>🔒 Authentication &amp; Authorization Stack</h4>
             <ul class="styled-list">
               <li><strong>Bcrypt Hashing</strong>: Strong cryptographic salt-and-hash storage.</li>
               <li><strong>Signed JWT Bearer</strong>: 30-minute token expiration via <code>python-jose</code>.</li>
@@ -551,176 +557,136 @@
       </div>
     </section>
 
-    <!-- Slide 6: Milestone 2 - Palm Vision -->
+    <!-- Slide 6: Milestone 2 - Palm Vision AI (With Image) -->
     <section class="slide" data-slide="6">
       <div class="slide-header">
         <div class="slide-tag">Milestone 2 • Part 1</div>
         <h1 class="slide-title">Biometric Palm Vision AI</h1>
-        <div class="slide-subtitle">Google MediaPipe 3D Landmark Extraction & Quadratic Bézier Morphometry</div>
+        <div class="slide-subtitle">Google MediaPipe 3D Landmark Extraction &amp; Quadratic Bézier Morphometry</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2">
-          <div class="feature-card">
-            <h4>✋ 21 3D Anatomical Landmarks</h4>
-            <ul class="styled-list">
-              <li>Dual input capture: Static photo upload (JPG/PNG) or live webcam video stream.</li>
-              <li>Extracts coordinates across wrist, metacarpal joints, and finger articulations.</li>
-              <li>Surface mount classification: Jupiter, Saturn, Apollo, Venus, and Luna.</li>
-              <li>Mudra & gesture classification: Open Palm, Mudras, Fist, Peace Sign.</li>
-            </ul>
+        <div class="grid-2" style="align-items: center;">
+          <div class="media-card" style="padding: 8px;">
+            <img src="presentation_assets/palm_landmarks_overlay.svg" alt="Palm Landmarks & Bézier Overlay" style="max-height: 380px;">
+            <div class="media-caption">Figure 2: 21 3D Landmarks &amp; Traced Bézier Palm Lines (Heart, Head, Life, Fate)</div>
           </div>
           <div class="feature-card">
-            <h4>📐 Bézier Line Curve Morphometry</h4>
+            <h4>📐 Anatomical Line Morphometry</h4>
             <p>Traces the 4 primary lines using quadratic Bézier curve arc-length integration:</p>
             <div class="formula-box">
               Arc Length = ∑ ||p[i] - p[i-1]|| along Bézier curve
             </div>
             <ul class="styled-list">
-              <li><strong>Heart Line</strong>: Empathy & emotional openness.</li>
-              <li><strong>Head Line</strong>: Analytical focus & intellectual clarity.</li>
-              <li><strong>Life Line</strong>: Vitality, energy flow & stamina.</li>
-              <li><strong>Fate Line</strong>: Sense of purpose & career direction.</li>
+              <li><strong>Heart Line</strong>: Empathy &amp; emotional openness.</li>
+              <li><strong>Head Line</strong>: Analytical focus &amp; intellectual clarity.</li>
+              <li><strong>Life Line</strong>: Vitality, energy flow &amp; stamina.</li>
+              <li><strong>Fate Line</strong>: Sense of purpose &amp; career direction.</li>
             </ul>
+            <div style="margin-top: 10px; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-cyan); padding: 8px 12px; border-radius: 4px;">
+              <strong style="color: var(--accent-cyan); font-size: 0.88rem;">Relative Per-Hand Calibration:</strong><br>
+              <span style="font-size: 0.82rem; color: #cbd5e1;">Baseline = 75 + 10*(Aspect Ratio - 1.15) + 10*(Finger Ratio - 0.9). Invariant to camera zoom!</span>
+            </div>
           </div>
-        </div>
-        <div class="feature-card" style="margin-top: 14px;">
-          <h4>🎯 Scale-Invariant Relative Scoring Innovation</h4>
-          <p style="font-size: 0.95rem;">To eliminate camera zoom variance, each line score is calibrated against the hand's own internal aspect ratio and finger proportions: 
-          <code>Baseline = 75 + 10*(Aspect Ratio - 1.15) + 10*(Finger Ratio - 0.9)</code></p>
         </div>
       </div>
       <div class="speaker-notes">
-        <strong>Speaker Script:</strong> "Milestone 2 introduced the computer vision pipeline. Using Google MediaPipe, I extracted 21 3D hand landmarks and computed quadratic Bézier curves for the Heart, Head, Life, and Fate lines. Crucially, I invented a relative scoring formula that measures lines against the hand's own anatomical ratios, ensuring scores remain consistent regardless of camera distance."
+        <strong>Speaker Script:</strong> "Milestone 2 introduced the computer vision pipeline shown in Figure 2. Using Google MediaPipe, I extracted 21 3D hand landmarks and computed quadratic Bézier curves for the Heart, Head, Life, and Fate lines. Crucially, I invented a relative scoring formula that measures lines against the hand's own anatomical ratios, ensuring scores remain consistent regardless of camera distance."
       </div>
     </section>
 
-    <!-- Slide 7: Milestone 2 - Astrophysics & Tarot -->
+    <!-- Slide 7: Milestone 2 - Astrophysics & Tarot (With Image) -->
     <section class="slide" data-slide="7">
       <div class="slide-header">
         <div class="slide-tag">Milestone 2 • Part 2</div>
-        <h1 class="slide-title">Astrophysics & 78-Card Tarot Engines</h1>
-        <div class="slide-subtitle">Swiss Ephemeris (pyswisseph) Vedic Kundali & Complete Rider-Waite Logic</div>
+        <h1 class="slide-title">Astrophysics &amp; 78-Card Tarot Engines</h1>
+        <div class="slide-subtitle">Swiss Ephemeris (pyswisseph) Vedic Kundali &amp; Complete Rider-Waite Logic</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2">
-          <div class="feature-card">
-            <h4>🌌 Swiss Ephemeris Vedic Engine</h4>
-            <ul class="styled-list">
-              <li><strong>Sidereal Zodiac</strong>: Native support for Lahiri (Chitrapaksha), Raman, and KP ayanamsas.</li>
-              <li><strong>True Ascendant (Lagna) & 12 Bhavas</strong>: Derived from exact geographic coordinates and Julian Day UT transformations.</li>
-              <li><strong>100+ City Hierarchy</strong>: Built-in coordinates for Indian tier-1/2/3 cities with OpenStreetMap geocoding fallback.</li>
-              <li><strong>9 Navagrahas</strong>: Calculates precise ecliptic longitudes, speeds, house placements, and retrograde flags (<em>Vakri (R)</em>).</li>
-            </ul>
+        <div class="grid-2" style="align-items: center;">
+          <div class="media-card" style="padding: 8px;">
+            <img src="presentation_assets/kundali_chart.svg" alt="Vedic Kundali Chart & Navagraha Matrix" style="max-height: 380px;">
+            <div class="media-caption">Figure 3: Vedic Kundali Chart (12 Bhavas) &amp; Navagraha Matrix</div>
           </div>
           <div class="feature-card">
-            <h4>🃏 78-Card Rider-Waite Tarot Engine</h4>
+            <h4>🃏 Tarot &amp; Astrophysics Highlights</h4>
             <ul class="styled-list">
-              <li><strong>Complete Deck</strong>: 22 Major Arcana + 56 Minor Arcana (Wands, Cups, Swords, Pentacles).</li>
-              <li><strong>Stochastic Dynamics</strong>: Randomized card shuffling with upright and reversed archetypal states.</li>
-              <li><strong>5 Standardized Spreads</strong>:
-                <br>• 1-Card Instant Guidance
-                <br>• 3-Card Timeline (Past / Present / Future)
-                <br>• 5-Card Cross of Guidance
-                <br>• 10-Card Traditional Celtic Cross
-                <br>• Relationship & Career Crossroads
-              </li>
+              <li><strong>Astronomical Accuracy</strong>: Driven by <code>pyswisseph</code> (Swiss Ephemeris) with sidereal zodiac and Lahiri ayanamsa.</li>
+              <li><strong>True Ascendant &amp; 12 Bhavas</strong>: Derived from geographic coordinates across a 100+ Indian city hierarchy with geocoding fallback.</li>
+              <li><strong>Navagraha Positions</strong>: Exact planetary longitudes, house cusps, and retrograde flags (<em>Vakri (R)</em>).</li>
+              <li><strong>78-Card Rider-Waite Engine</strong>: All 22 Major + 56 Minor Arcana with stochastic shuffling and 5 standard spreads.</li>
             </ul>
+            <div style="display: flex; gap: 12px; margin-top: 10px; justify-content: center;">
+              <img src="presentation_assets/tarot_ace_cups.jpg" alt="Ace of Cups" style="width: 55px; border-radius: 4px; border: 1px solid var(--accent-gold);">
+              <img src="presentation_assets/tarot_ten_cups.jpg" alt="Ten of Cups" style="width: 55px; border-radius: 4px; border: 1px solid var(--accent-gold);">
+              <span style="font-size: 0.8rem; color: var(--text-muted); align-self: center;">Complete 78-Card Deck with Upright &amp; Inverted Archetypes</span>
+            </div>
           </div>
         </div>
       </div>
       <div class="speaker-notes">
-        <strong>Speaker Script:</strong> "I also engineered the computational astrophysics and tarot engines in Milestone 2. Driven by the Swiss Ephemeris, the platform calculates sidereal planetary positions with astronomical precision, accounting for True Ascendant degrees and retrograde flags across 100+ cities. The tarot engine implements the full 78 Rider-Waite cards with upright and inverted interpretations across 5 spread types."
+        <strong>Speaker Script:</strong> "I also engineered the computational astrophysics and tarot engines in Milestone 2. Driven by the Swiss Ephemeris, the platform calculates sidereal planetary positions with astronomical precision, as shown in Figure 3. The tarot engine implements the full 78 Rider-Waite cards with upright and inverted interpretations across 5 spread types."
       </div>
     </section>
 
-    <!-- Slide 8: Milestone 3 -->
+    <!-- Slide 8: Milestone 3 - Synthesis & Scoring (With Image) -->
     <section class="slide" data-slide="8">
       <div class="slide-header">
         <div class="slide-tag">Milestone 3</div>
-        <h1 class="slide-title">Multi-Modal AI Synthesis & Guidance Scoring</h1>
-        <div class="slide-subtitle">Grounded TF-IDF Knowledge Corpus, Mathematical Scoring & Live WebSockets</div>
+        <h1 class="slide-title">Multi-Modal AI Synthesis &amp; Guidance Scoring</h1>
+        <div class="slide-subtitle">Grounded TF-IDF Knowledge Corpus, Mathematical Scoring &amp; Live WebSockets</div>
       </div>
       <div class="slide-body">
-        <div class="feature-card">
-          <h4>⚖️ Deterministic 5-Factor Weighted Scoring Model</h4>
-          <div class="formula-box">
-            Insight Score = 0.30(Palm) + 0.25(Tarot) + 0.20(Personality) + 0.15(Context) + 0.10(Consistency)
-          </div>
-          <div class="grid-4" style="margin-top: 10px;">
-            <div style="background: rgba(255,255,255,0.04); padding: 8px; border-radius: 6px; text-align: center;">
-              <strong style="color: #34d399;">High Alignment</strong><br><span style="font-size: 0.85rem;">≥ 80% Resonance</span>
-            </div>
-            <div style="background: rgba(255,255,255,0.04); padding: 8px; border-radius: 6px; text-align: center;">
-              <strong style="color: #38bdf8;">Steady Resonance</strong><br><span style="font-size: 0.85rem;">65% – 79%</span>
-            </div>
-            <div style="background: rgba(255,255,255,0.04); padding: 8px; border-radius: 6px; text-align: center;">
-              <strong style="color: #fbbf24;">Developing Insight</strong><br><span style="font-size: 0.85rem;">45% – 64%</span>
-            </div>
-            <div style="background: rgba(255,255,255,0.04); padding: 8px; border-radius: 6px; text-align: center;">
-              <strong style="color: #f87171;">Early Insight</strong><br><span style="font-size: 0.85rem;">&lt; 45%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top: 14px;">
-          <div class="feature-card">
-            <h4>📚 In-Memory TF-IDF Grounded RAG</h4>
-            <p style="font-size: 0.92rem;">Metaphysical knowledge is indexed into semantic chunks. Context-aware prompt injection ensures that the generative AI Oracle is <strong>strictly grounded in verified cards and palm metrics</strong>, eliminating hallucinations.</p>
+        <div class="grid-2" style="align-items: center;">
+          <div class="media-card" style="padding: 8px;">
+            <img src="presentation_assets/resonance_gauge.svg" alt="5-Factor Resonance Gauge" style="max-height: 380px;">
+            <div class="media-caption">Figure 4: 5-Factor Weighted Resonance Gauge &amp; Formula Breakdown</div>
           </div>
           <div class="feature-card">
-            <h4>📈 Trend Trajectory & WebSockets</h4>
-            <p style="font-size: 0.92rem;">Least-squares linear regression slope calculations monitor seeker growth over time. Real-time WebSocket rooms allow clients and readers to collaborate during live synchronized tarot draws.</p>
+            <h4>⚖️ Guidance Scoring &amp; Grounded RAG</h4>
+            <div class="formula-box">
+              Score = 0.30(Palm) + 0.25(Tarot) + 0.20(Personality) + 0.15(Context) + 0.10(Consistency)
+            </div>
+            <ul class="styled-list">
+              <li><strong>In-Memory TF-IDF RAG</strong>: Chunks metaphysical literature into tagged semantic nodes. Prompt context injection eliminates hallucinations.</li>
+              <li><strong>4 Resonance Tiers</strong>: High Alignment (&ge; 80%), Steady Resonance (65%–79%), Developing Insight (45%–64%), Early Insight (&lt; 45%).</li>
+              <li><strong>Trend Slope</strong>: Least-squares regression tracks score trajectories over time.</li>
+              <li><strong>WebSocket Synchronizer</strong>: Live collaborative reading rooms.</li>
+            </ul>
           </div>
         </div>
       </div>
       <div class="speaker-notes">
-        <strong>Speaker Script:</strong> "Milestone 3 is where synthesis takes place. To prevent generative hallucinations, I built an in-memory TF-IDF RAG pipeline that retrieves validated literature for active palm lines and cards. I also formulated a 5-factor weighted mathematical scoring algorithm that categorizes seekers into four calibrated resonance tiers."
+        <strong>Speaker Script:</strong> "Milestone 3 is where synthesis takes place. To prevent generative hallucinations, I built an in-memory TF-IDF RAG pipeline that retrieves validated literature for active palm lines and cards. As shown in Figure 4, I also formulated a 5-factor weighted mathematical scoring algorithm that categorizes seekers into four calibrated resonance tiers."
       </div>
     </section>
 
-    <!-- Slide 9: Milestone 4 - Portals -->
+    <!-- Slide 9: Milestone 4 - Portals Preview (With Image) -->
     <section class="slide" data-slide="9">
       <div class="slide-header">
         <div class="slide-tag">Milestone 4 • Part 1</div>
         <h1 class="slide-title">4 Specialized Practitioner Portals</h1>
-        <div class="slide-subtitle">Tailored Workspaces with 1-Click Suite Switcher & Reschedule Chat Assistant</div>
+        <div class="slide-subtitle">Tailored Workspaces with 1-Click Suite Switcher &amp; Reschedule Chat Assistant</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2">
-          <div class="feature-card">
-            <h4>🌟 Seeker / User Portal</h4>
-            <ul class="styled-list">
-              <li>Daily transit and cosmic horoscope notifications.</li>
-              <li>Interactive webcam palm capture with real-time landmark mesh overlay.</li>
-              <li>3D card flipping animations and celestial guidance synthesis.</li>
-            </ul>
+        <div class="grid-2" style="align-items: center;">
+          <div class="media-card" style="padding: 8px;">
+            <img src="presentation_assets/portals_preview.svg" alt="4 Practitioner Portals UI Preview" style="max-height: 380px;">
+            <div class="media-caption">Figure 5: 4-Tier Practitioner Portals (Seeker, Reader, Consultant, Admin)</div>
           </div>
           <div class="feature-card">
-            <h4>🔮 Tarot Reader Suite</h4>
+            <h4>🖥️ Practitioner Experience</h4>
             <ul class="styled-list">
-              <li>Active consultation queue management.</li>
-              <li>Custom spread configurations and archetypal reference dictionaries.</li>
-              <li>WebSocket-synchronized live reading sessions.</li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <h4>🕉️ Spiritual Consultant Hub</h4>
-            <ul class="styled-list">
-              <li>Ashtakoota 36-point Guna Milan relationship compatibility matrices.</li>
-              <li>Client historical trend curves and guidance effectiveness monitoring.</li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <h4>🤖 AI Reschedule Chat Assistant</h4>
-            <ul class="styled-list">
-              <li>Interactive conversational rescheduling modal.</li>
-              <li>Automated database calendar updates and instant Gmail confirmation dispatch.</li>
+              <li><strong>Seeker Dashboard</strong>: Daily transits, webcam palm upload, 3D card draw visualizers, and personal guidance.</li>
+              <li><strong>Tarot Reader Suite</strong>: Consultation queue management, custom spreads, and WebSocket live rooms.</li>
+              <li><strong>Consultant Hub</strong>: Ashtakoota 36-point Guna Milan relationship matrices and trend curves.</li>
+              <li><strong>Administrator Portal</strong>: Platform telemetry, DB connection pools, and user role management.</li>
+              <li><strong>AI Reschedule Assistant</strong>: Interactive conversational modal with automated Gmail SMTP confirmation emails.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="speaker-notes">
-        <strong>Speaker Script:</strong> "In Milestone 4, I engineered 4 dedicated portals for all platform stakeholders, supported by a 1-click suite switcher. In addition, I created an interactive Reschedule Chat Assistant that allows clients to reschedule consultations with automatic real-time Gmail confirmations."
+        <strong>Speaker Script:</strong> "In Milestone 4, as illustrated in Figure 5, I engineered 4 dedicated portals for all platform stakeholders, supported by a 1-click suite switcher. In addition, I created an interactive Reschedule Chat Assistant that allows clients to reschedule consultations with automatic real-time Gmail confirmations."
       </div>
     </section>
 
@@ -728,8 +694,8 @@
     <section class="slide" data-slide="10">
       <div class="slide-header">
         <div class="slide-tag">Milestone 4 • Part 2</div>
-        <h1 class="slide-title">Enterprise Reporting & Multi-Cloud DevOps</h1>
-        <div class="slide-subtitle">ReportLab PDF Blueprints, Multi-Stage Docker, AWS EC2 & Azure Container Apps</div>
+        <h1 class="slide-title">Enterprise Reporting &amp; Multi-Cloud DevOps</h1>
+        <div class="slide-subtitle">ReportLab PDF Blueprints, Multi-Stage Docker, AWS EC2 &amp; Azure Container Apps</div>
       </div>
       <div class="slide-body">
         <div class="grid-3">
@@ -768,7 +734,7 @@
     <section class="slide" data-slide="11">
       <div class="slide-header">
         <div class="slide-tag">Quality Assurance</div>
-        <h1 class="slide-title">Validation & System Deployment Audit</h1>
+        <h1 class="slide-title">Validation &amp; System Deployment Audit</h1>
         <div class="slide-subtitle">Automated TestClient Execution Across All 9 Core Backend Engines: 100% Pass Rate</div>
       </div>
       <div class="slide-body">
@@ -785,14 +751,14 @@
           <tbody>
             <tr>
               <td>TC-01</td>
-              <td>Health Check & API Liveness</td>
+              <td>Health Check &amp; API Liveness</td>
               <td><code>GET /</code></td>
               <td>200 OK</td>
               <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
               <td>TC-02</td>
-              <td>MediaPipe Palm & Aura Vision</td>
+              <td>MediaPipe Palm &amp; Aura Vision</td>
               <td><code>POST /vision/aura</code></td>
               <td>200 OK</td>
               <td><span class="badge-pass">PASS</span></td>
@@ -858,7 +824,7 @@
     <section class="slide" data-slide="12">
       <div class="slide-header">
         <div class="slide-tag">Engineering Rigor</div>
-        <h1 class="slide-title">Challenges Faced & Technical Solutions</h1>
+        <h1 class="slide-title">Challenges Faced &amp; Technical Solutions</h1>
         <div class="slide-subtitle">Overcoming Real-World Computer Vision, Astrophysics, and Generative AI Hurdles</div>
       </div>
       <div class="slide-body">
@@ -894,34 +860,34 @@
     <section class="slide" data-slide="13">
       <div class="slide-header">
         <div class="slide-tag">Individual Growth</div>
-        <h1 class="slide-title">Key Learnings & Skills Acquired</h1>
-        <div class="slide-subtitle">Full-Stack AI, Mathematical Modeling & Cloud DevOps Competencies</div>
+        <h1 class="slide-title">Key Learnings &amp; Skills Acquired</h1>
+        <div class="slide-subtitle">Full-Stack AI, Mathematical Modeling &amp; Cloud DevOps Competencies</div>
       </div>
       <div class="slide-body">
         <div class="grid-3">
           <div class="feature-card">
-            <h4>🧠 Applied AI & CV</h4>
+            <h4>🧠 Applied AI &amp; CV</h4>
             <ul class="styled-list">
               <li>MediaPipe 3D landmark mesh extraction.</li>
-              <li>OpenCV image processing & Bézier calculus.</li>
+              <li>OpenCV image processing &amp; Bézier calculus.</li>
               <li>In-memory TF-IDF vector retrieval.</li>
               <li>Hallucination-resistant RAG prompt design.</li>
             </ul>
           </div>
           <div class="feature-card">
-            <h4>⚙️ Full-Stack & Systems</h4>
+            <h4>⚙️ Full-Stack &amp; Systems</h4>
             <ul class="styled-list">
               <li>FastAPI async microservice architecture.</li>
-              <li>React 19, Vite 8 & Web Audio synthesis.</li>
-              <li>4-tier RBAC & JWT bearer flows.</li>
+              <li>React 19, Vite 8 &amp; Web Audio synthesis.</li>
+              <li>4-tier RBAC &amp; JWT bearer flows.</li>
               <li>Real Gmail SMTP TLS 587 dispatch.</li>
             </ul>
           </div>
           <div class="feature-card">
-            <h4>🚀 Cloud & Reliability</h4>
+            <h4>🚀 Cloud &amp; Reliability</h4>
             <ul class="styled-list">
-              <li>Multi-stage Docker builds (<98MB UI).</li>
-              <li>AWS EC2 & Azure Container Apps deployment.</li>
+              <li>Multi-stage Docker builds (&lt;98MB UI).</li>
+              <li>AWS EC2 &amp; Azure Container Apps deployment.</li>
               <li>Automated TestClient audit suites.</li>
               <li>GitHub Actions CI/CD automation.</li>
             </ul>
@@ -937,7 +903,7 @@
     <section class="slide" data-slide="14">
       <div class="slide-header">
         <div class="slide-tag">Capstone Defense</div>
-        <h1 class="slide-title">Conclusion & Acknowledgements</h1>
+        <h1 class="slide-title">Conclusion &amp; Acknowledgements</h1>
         <div class="slide-subtitle">Transforming Ancient Metaphysics into an Enterprise-Grade Software Platform</div>
       </div>
       <div class="slide-body">
@@ -956,15 +922,15 @@
             <p style="font-size: 0.95rem; margin-bottom: 10px;">I express my deepest gratitude to:</p>
             <ul class="styled-list">
               <li><strong>Infosys Springboard</strong> for providing this virtual internship platform.</li>
-              <li>My <strong>Project Mentor & Technical Reviewers</strong> for their invaluable guidance throughout all milestones.</li>
+              <li>My <strong>Project Mentor &amp; Technical Reviewers</strong> for their invaluable guidance throughout all milestones.</li>
               <li>Domain advisors and evaluators for supporting the synthesis of computer vision with ancient metaphysical systems.</li>
             </ul>
           </div>
         </div>
-        <div style="text-align: center; margin-top: 24px; padding: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px;">
-          <h3 style="color: var(--accent-gold-light); font-size: 1.3rem;">Thank You! I Welcome Any Questions.</h3>
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Candidate: <strong>Navya Parchuri</strong> | Batch 3 | Individual Project</p>
-          <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-top: 2px;">Live API Swagger: <code>http://localhost:8000/docs</code> | Frontend Portal: <code>http://localhost:5173</code></p>
+        <div style="text-align: center; margin-top: 18px; padding: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px;">
+          <h3 style="color: var(--accent-gold-light); font-size: 1.25rem;">Thank You! I Welcome Any Questions.</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 3px;">Candidate: <strong>Navya Parchuri</strong> | Batch 3 | Individual Project</p>
+          <p style="color: var(--accent-cyan); font-size: 0.82rem; margin-top: 2px;">Live API Swagger: <code>http://localhost:8000/docs</code> | Frontend Portal: <code>http://localhost:5173</code></p>
         </div>
       </div>
       <div class="speaker-notes">

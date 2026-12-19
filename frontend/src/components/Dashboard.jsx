@@ -1918,22 +1918,42 @@ const Dashboard = () => {
                         <div
                           key={idx}
                           className="metric-pill"
-                          style={{ padding: '1.25rem', borderLeft: '4px solid #34d399' }}
+                          style={{
+                            padding: '1.25rem',
+                            borderLeft: '4px solid #34d399',
+                            background: 'rgba(255,255,255,0.03)',
+                            borderRadius: '14px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '6px'
+                          }}
                         >
-                          {(rec.category || rec.type) && (
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <span style={{ fontSize: '0.7rem', color: '#34d399', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                              {rec.category || rec.type}
+                              {rec.area || rec.category || rec.type || 'Spiritual Growth'}
                             </span>
-                          )}
-                          <h4 style={{ fontSize: '1.05rem', fontWeight: '700', margin: '6px 0', color: '#f8fafc' }}>
+                            {rec.priority && (
+                              <span style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: '700', background: 'rgba(251,191,36,0.1)', padding: '2px 8px', borderRadius: '10px' }}>
+                                Priority: {rec.priority}%
+                              </span>
+                            )}
+                          </div>
+                          <h4 style={{ fontSize: '1.05rem', fontWeight: '700', margin: '4px 0 2px 0', color: '#f8fafc' }}>
                             {rec.title || rec.heading || 'Recommendation'}
                           </h4>
                           <p style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.5', margin: 0 }}>
-                            {rec.action || rec.description || rec.text || rec.detail || JSON.stringify(rec)}
+                            {rec.rationale || rec.description || rec.action || rec.text}
                           </p>
-                          {rec.priority && (
-                            <div style={{ marginTop: '0.5rem', fontSize: '0.72rem', color: '#fbbf24', fontWeight: '600' }}>
-                              Priority: {rec.priority}
+                          {rec.steps && Array.isArray(rec.steps) && rec.steps.length > 0 && (
+                            <ul style={{ margin: '6px 0 0 0', paddingLeft: '1.2rem', fontSize: '0.82rem', color: '#94a3b8', lineHeight: '1.4' }}>
+                              {rec.steps.map((step, sIdx) => (
+                                <li key={sIdx} style={{ marginBottom: '3px' }}>{step}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {rec.evidence && Array.isArray(rec.evidence) && rec.evidence.length > 0 && (
+                            <div style={{ marginTop: '4px', fontSize: '0.72rem', color: '#64748b' }}>
+                              Triggered by: {rec.evidence.join(', ')}
                             </div>
                           )}
                         </div>

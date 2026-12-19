@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="100%" height="100%" style="background:#090d16; border-radius:12px; font-family:system-ui, sans-serif;">
+  <defs>
+    <linearGradient id="portalGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="pShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="560" fill="#090d16" rx="12"/>
+
+  <!-- Title -->
+  <text x="400" y="38" fill="#fbbf24" font-size="20" font-weight="bold" text-anchor="middle" letter-spacing="1">4 Role-Tailored Operational Portals</text>
+  <text x="400" y="60" fill="#94a3b8" font-size="12" text-anchor="middle">Unified SPA with 1-Click Suite Switcher &amp; Reschedule Chat Assistant</text>
+
+  <!-- 2x2 Grid of Portal Mockups -->
+
+  <!-- Portal 1: Seeker Dashboard (x=40, y=85, w=345, h=210) -->
+  <g transform="translate(40, 85)" filter="url(#pShadow)">
+    <rect width="345" height="210" rx="8" fill="url(#portalGrad1)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="345" height="30" rx="8" fill="#1e293b"/>
+    <circle cx="15" cy="15" r="4" fill="#ef4444"/>
+    <circle cx="27" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="39" cy="15" r="4" fill="#10b981"/>
+    <text x="55" y="19" fill="#38bdf8" font-size="11" font-weight="bold">1. Seeker Dashboard (User Portal)</text>
+    <rect x="250" y="6" width="85" height="18" rx="4" fill="rgba(56, 189, 248, 0.2)"/>
+    <text x="292" y="18" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">ROLE: SEEKER</text>
+
+    <!-- Mini Content -->
+    <rect x="15" y="42" width="145" height="70" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="58" fill="#fbbf24" font-size="10" font-weight="bold">Daily Cosmic Transit</text>
+    <text x="25" y="74" fill="#cbd5e1" font-size="8.5">Moon enters Taurus (H4)</text>
+    <text x="25" y="88" fill="#34d399" font-size="8.5">Vitality: +18% Harmonic</text>
+
+    <rect x="175" y="42" width="155" height="70" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="185" y="58" fill="#ec4899" font-size="10" font-weight="bold">Palm Biometrics</text>
+    <text x="185" y="74" fill="#cbd5e1" font-size="8.5">Heart Line: 88 (Empathy)</text>
+    <text x="185" y="88" fill="#cbd5e1" font-size="8.5">Head Line: 92 (Focus)</text>
+
+    <rect x="15" y="122" width="315" height="75" rx="5" fill="rgba(15, 23, 42, 0.8)" stroke="#475569"/>
+    <text x="25" y="140" fill="#a855f7" font-size="10" font-weight="bold">Active 3-Card Tarot Spread</text>
+    <rect x="25" y="148" width="85" height="40" rx="3" fill="#312e81"/>
+    <text x="67" y="168" fill="#c7d2fe" font-size="8" text-anchor="middle">Past: The Star</text>
+    <rect x="120" y="148" width="85" height="40" rx="3" fill="#312e81"/>
+    <text x="162" y="168" fill="#c7d2fe" font-size="8" text-anchor="middle">Present: Magician</text>
+    <rect x="215" y="148" width="85" height="40" rx="3" fill="#312e81"/>
+    <text x="257" y="168" fill="#c7d2fe" font-size="8" text-anchor="middle">Future: Sun</text>
+  </g>
+
+  <!-- Portal 2: Tarot Reader Suite (x=415, y=85, w=345, h=210) -->
+  <g transform="translate(415, 85)" filter="url(#pShadow)">
+    <rect width="345" height="210" rx="8" fill="url(#portalGrad1)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="345" height="30" rx="8" fill="#1e293b"/>
+    <circle cx="15" cy="15" r="4" fill="#ef4444"/>
+    <circle cx="27" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="39" cy="15" r="4" fill="#10b981"/>
+    <text x="55" y="19" fill="#c084fc" font-size="11" font-weight="bold">2. Tarot Reader Suite</text>
+    <rect x="235" y="6" width="100" height="18" rx="4" fill="rgba(168, 85, 247, 0.2)"/>
+    <text x="285" y="18" fill="#e9d5ff" font-size="9" font-weight="bold" text-anchor="middle">ROLE: TAROT READER</text>
+
+    <!-- Mini Content -->
+    <rect x="15" y="42" width="315" height="65" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="58" fill="#fbbf24" font-size="10" font-weight="bold">Active Client Consultation Queue</text>
+    <text x="25" y="74" fill="#34d399" font-size="8.5">● Connected: Seeker_8921 (Live Spread Room)</text>
+    <text x="25" y="88" fill="#94a3b8" font-size="8.5">Scheduled: 14:30 Consultation • WebSocket Synced</text>
+
+    <rect x="15" y="117" width="150" height="80" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="135" fill="#38bdf8" font-size="10" font-weight="bold">Spread Workspace</text>
+    <text x="25" y="152" fill="#cbd5e1" font-size="8.5">• Celtic Cross (10 Cards)</text>
+    <text x="25" y="167" fill="#cbd5e1" font-size="8.5">• Reversal Archetypes: ON</text>
+    <text x="25" y="182" fill="#fbbf24" font-size="8.5">Shuffle Seed: Cryptographic</text>
+
+    <rect x="175" y="117" width="155" height="80" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="185" y="135" fill="#34d399" font-size="10" font-weight="bold">Reader Telemetry</text>
+    <text x="185" y="152" fill="#cbd5e1" font-size="8.5">Completed Sessions: 48</text>
+    <text x="185" y="167" fill="#cbd5e1" font-size="8.5">Engagement Rate: 96.4%</text>
+    <text x="185" y="182" fill="#7dd3fc" font-size="8.5">Rating: 4.95 / 5.0 ★</text>
+  </g>
+
+  <!-- Portal 3: Spiritual Consultant Hub (x=40, y=315, w=345, h=210) -->
+  <g transform="translate(40, 315)" filter="url(#pShadow)">
+    <rect width="345" height="210" rx="8" fill="url(#portalGrad1)" stroke="#ec4899" stroke-width="1.5"/>
+    <rect x="0" y="0" width="345" height="30" rx="8" fill="#1e293b"/>
+    <circle cx="15" cy="15" r="4" fill="#ef4444"/>
+    <circle cx="27" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="39" cy="15" r="4" fill="#10b981"/>
+    <text x="55" y="19" fill="#f472b6" font-size="11" font-weight="bold">3. Spiritual Consultant Hub</text>
+    <rect x="235" y="6" width="100" height="18" rx="4" fill="rgba(236, 72, 153, 0.2)"/>
+    <text x="285" y="18" fill="#fbcfe8" font-size="9" font-weight="bold" text-anchor="middle">ROLE: CONSULTANT</text>
+
+    <!-- Mini Content -->
+    <rect x="15" y="42" width="170" height="70" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="58" fill="#fbbf24" font-size="10" font-weight="bold">Ashtakoota Matchmaking</text>
+    <text x="25" y="74" fill="#34d399" font-size="9" font-weight="bold">Score: 29 / 36 Points</text>
+    <text x="25" y="88" fill="#cbd5e1" font-size="8.5">Gana: 6/6 • Nadi: 8/8 (Ideal)</text>
+
+    <rect x="195" y="42" width="135" height="70" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="205" y="58" fill="#38bdf8" font-size="10" font-weight="bold">Vimshottari Dasha</text>
+    <text x="205" y="74" fill="#cbd5e1" font-size="8.5">Active: Jupiter Mahadasha</text>
+    <text x="205" y="88" fill="#cbd5e1" font-size="8.5">Antardasha: Mercury</text>
+
+    <rect x="15" y="122" width="315" height="75" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="140" fill="#a855f7" font-size="10" font-weight="bold">Client Spiritual Growth Trajectory</text>
+    <!-- Simple sparkline graph -->
+    <polyline points="30,178 70,170 120,165 170,168 220,155 270,148 310,142" fill="none" stroke="#34d399" stroke-width="2.5"/>
+    <circle cx="310" cy="142" r="4" fill="#fbbf24"/>
+    <text x="240" y="182" fill="#94a3b8" font-size="8">Slope: +0.14/step (Ascending)</text>
+  </g>
+
+  <!-- Portal 4: Administrator Portal (x=415, y=315, w=345, h=210) -->
+  <g transform="translate(415, 315)" filter="url(#pShadow)">
+    <rect width="345" height="210" rx="8" fill="url(#portalGrad1)" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="0" y="0" width="345" height="30" rx="8" fill="#1e293b"/>
+    <circle cx="15" cy="15" r="4" fill="#ef4444"/>
+    <circle cx="27" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="39" cy="15" r="4" fill="#10b981"/>
+    <text x="55" y="19" fill="#fbbf24" font-size="11" font-weight="bold">4. Administrator Portal</text>
+    <rect x="250" y="6" width="85" height="18" rx="4" fill="rgba(251, 191, 36, 0.2)"/>
+    <text x="292" y="18" fill="#fde68a" font-size="9" font-weight="bold" text-anchor="middle">ROLE: ADMIN</text>
+
+    <!-- Mini Content -->
+    <rect x="15" y="42" width="145" height="70" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="58" fill="#38bdf8" font-size="10" font-weight="bold">System Health</text>
+    <text x="25" y="74" fill="#34d399" font-size="8.5">FastAPI: 100% HEALTHY</text>
+    <text x="25" y="88" fill="#cbd5e1" font-size="8.5">PostgreSQL Pool: 14/50</text>
+
+    <rect x="175" y="42" width="155" height="70" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="185" y="58" fill="#fbbf24" font-size="10" font-weight="bold">SMTP Delivery</text>
+    <text x="185" y="74" fill="#34d399" font-size="8.5">Google SMTP: TLS 587</text>
+    <text x="185" y="88" fill="#cbd5e1" font-size="8.5">OTP Delivery Rate: 100%</text>
+
+    <rect x="15" y="122" width="315" height="75" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="140" fill="#a855f7" font-size="10" font-weight="bold">Full Platform QA Audit Summary</text>
+    <text x="25" y="158" fill="#34d399" font-size="9" font-weight="bold">✓ 9/9 Core Intelligence Engines PASSED</text>
+    <text x="25" y="174" fill="#cbd5e1" font-size="8.5">Total Registered Seekers: 1,420 • Active Sessions: 82</text>
+    <text x="25" y="188" fill="#38bdf8" font-size="8">AWS EC2 / Azure Container Apps Synced</text>
+  </g>
+
+</svg>
